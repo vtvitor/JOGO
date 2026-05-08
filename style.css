@@ -1,0 +1,96 @@
+/* Importação da fonte futurista */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #05050a; /* Fundo quase preto para ressaltar o neon */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Container que envolve o canvas e o placar */
+.game-wrapper {
+    position: relative;
+    border: 3px solid #00f2ff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2), 
+                inset 0 0 15px rgba(0, 242, 255, 0.1);
+    background-color: #0a0a14;
+}
+
+/* O Canvas */
+#tela {
+    display: block;
+    max-width: 100%;
+}
+
+/* Painel de informações em cima do jogo */
+.ui-panel {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5px;
+}
+
+/* Estilo do Placar */
+.score {
+    font-size: 20px;
+    font-weight: 700;
+    color: #00f2ff;
+    text-shadow: 0 0 8px #00f2ff, 0 0 15px #00f2ff;
+    letter-spacing: 2px;
+}
+
+/* Dica de controles */
+.controls-hint {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Efeito de vinheta (escurece as bordas do jogo para foco central) */
+.vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Deixa os cliques passarem para o canvas */
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.9);
+}
+
+/* Animação de "Respiração" na borda do container (opcional) */
+@keyframes neonPulse {
+    0% { border-color: #00f2ff; box-shadow: 0 0 20px rgba(0, 242, 255, 0.2); }
+    50% { border-color: #70fbff; box-shadow: 0 0 35px rgba(0, 242, 255, 0.4); }
+    100% { border-color: #00f2ff; box-shadow: 0 0 20px rgba(0, 242, 255, 0.2); }
+}
+
+.game-wrapper {
+    animation: neonPulse 3s infinite ease-in-out;
+}
+
+/* Estilo para avisos na tela (Sistema Crítico, etc) */
+.game-over-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
